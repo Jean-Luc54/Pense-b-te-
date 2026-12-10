@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pense-bête</string>
+    <string name="hint">Ne pas oublier…</string>
+    <string name="add">Ajouter</string>
+    <string name="empty">Rien à faire pour l\'instant 🎉</string>
+    <string name="widget_empty">Rien à faire 🎉\nAppuie sur + pour ajouter</string>
+    <string name="edit_title">Modifier</string>
+    <string name="save">Enregistrer</string>
+    <string name="delete">Supprimer</string>
+    <string name="cancel">Annuler</string>
+    <string name="deleted">Supprimé</string>
+    <string name="widget_desc">Ta liste de choses à ne pas oublier</string>
+</resources>
