@@ -4,7 +4,11 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Typeface;
 import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.StyleSpan;
 import android.text.InputType;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
@@ -90,12 +94,28 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Chaque ligne devient une note (les tirets ou puces du début sont enlevés). */
     private void addFromInput() {
-        String text = input.getText().toString().trim();
-        if (text.isEmpty()) return;
-        NoteStore.add(this, text);
+        List<String> lines = new ArrayList<>();
+        for (String line : input.getText().toString().split("\\r?\\n")) {
+            String t = line.trim().replaceFirst("^[-•*·]+\\s*", "").trim();
+            if (!t.isEmpty()) lines.add(t);
+        }
+        if (lines.isEmpty()) return;
+        NoteStore.addAll(this, lines);
         input.setText("");
         refresh();
+        if (lines.size() > 1) {
+            Toast.makeText(this, lines.size() + " notes ajoutées", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    /** Met en gras les notes prioritaires (qui commencent par un numéro). */
+    static CharSequence styled(String text) {
+        if (NoteStore.priority(text) < 0) return text;
+        SpannableString s = new SpannableString(text);
+        s.setSpan(new StyleSpan(Typeface.BOLD), 0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return s;
     }
 
     private void refresh() {
@@ -157,7 +177,7 @@ public class MainActivity extends Activity {
             NoteStore.Note note = notes.get(position);
             TextView text = v.findViewById(R.id.note_text);
             TextView del = v.findViewById(R.id.note_delete);
-            text.setText(note.text);
+            text.setText(styled(note.text));
             text.setOnClickListener(x -> showEditDialog(note));
             del.setOnClickListener(x -> deleteNote(note));
             return v;

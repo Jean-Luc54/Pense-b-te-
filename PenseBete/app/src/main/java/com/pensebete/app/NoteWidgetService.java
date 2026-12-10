@@ -42,7 +42,8 @@ public class NoteWidgetService extends RemoteViewsService {
             RemoteViews row = new RemoteViews(context.getPackageName(), R.layout.widget_item);
             if (position >= notes.size()) return row;
             NoteStore.Note note = notes.get(position);
-            row.setTextViewText(R.id.widget_item_text, "•  " + note.text);
+            row.setTextViewText(R.id.widget_item_text, NoteStore.priority(note.text) >= 0
+                    ? MainActivity.styled(note.text) : "•  " + note.text);
 
             Intent edit = new Intent();
             edit.putExtra(WidgetActionActivity.EXTRA_ACTION, WidgetActionActivity.ACTION_EDIT);

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Pense-bête</string>
-    <string name="hint">Ne pas oublier…</string>
+    <string name="hint">Ne pas oublier… (une note par ligne, 1 2 3… = priorité)</string>
     <string name="add">Ajouter</string>
     <string name="empty">Rien à faire pour l\'instant 🎉</string>
     <string name="widget_empty">Rien à faire 🎉\nAppuie sur + pour ajouter</string>
